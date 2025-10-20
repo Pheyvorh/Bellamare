@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bellamare Redesign - Mood Board</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f8f9fa;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #0a2e4a 0%, #1e5a7d 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            color: #0a2e4a;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #00b4d8;
+        }
+        
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .color-card {
+            text-align: center;
+        }
+        
+        .color-box {
+            height: 140px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: transform 0.3s;
+        }
+        
+        .color-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .color-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .color-hex {
+            color: #666;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+        
+        .color-usage {
+            font-size: 0.85em;
+            color: #888;
+            margin-top: 5px;
+        }
+        
+        .typography-samples {
+            margin-top: 30px;
+        }
+        
+        .type-sample {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #00b4d8;
+        }
+        
+        .type-sample h2 {
+            font-size: 2.5em;
+            color: #0a2e4a;
+            margin-bottom: 10px;
+        }
+        
+        .type-sample h3 {
+            font-size: 1.8em;
+            color: #1e5a7d;
+            margin-bottom: 10px;
+        }
+        
+        .type-sample p {
+            font-size: 1.1em;
+            color: #333;
+            line-height: 1.8;
+        }
+        
+        .type-meta {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 10px;
+            font-family: monospace;
+        }
+        
+        .imagery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .image-card {
+            background: #f0f0f0;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .image-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+        
+        .image-placeholder {
+            height: 200px;
+            background: linear-gradient(135deg, #0a2e4a 0%, #1e5a7d 50%, #00b4d8 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .image-card h4 {
+            color: #0a2e4a;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        .image-card p {
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        .ui-elements {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .ui-card {
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+        
+        .ui-card h4 {
+            color: #0a2e4a;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 5px;
+        }
+        
+        .btn-primary {
+            background: #00b4d8;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #0096b8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,180,216,0.3);
+        }
+        
+        .btn-secondary {
+            background: #0a2e4a;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #082338;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: #0a2e4a;
+            border: 2px solid #0a2e4a;
+        }
+        
+        .btn-outline:hover {
+            background: #0a2e4a;
+            color: white;
+        }
+        
+        .card-example {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 15px;
+        }
+        
+        .card-example h5 {
+            color: #0a2e4a;
+            margin-bottom: 10px;
+        }
+        
+        .card-example p {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .design-principles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .principle-card {
+            padding: 30px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 12px;
+            border-left: 5px solid #00b4d8;
+        }
+        
+        .principle-card h4 {
+            color: #0a2e4a;
+            font-size: 1.3em;
+            margin-bottom: 12px;
+        }
+        
+        .principle-card p {
+            color: #555;
+            line-height: 1.7;
+        }
+        
+        .inspiration {
+            margin-top: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, #0a2e4a 0%, #1e5a7d 100%);
+            border-radius: 12px;
+            color: white;
+        }
+        
+        .inspiration h3 {
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .inspiration ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .inspiration li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 1.05em;
+        }
+        
+        .inspiration li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #00b4d8;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Bellamare Website Redesign</h1>
+        <p>Visual Direction & Design System Mood Board</p>
+    </div>
+    
+    <div class="container">
+        <!-- Color Palette -->
+        <div class="section">
+            <h2 class="section-title">Color Palette</h2>
+            <p>A professional palette that balances technical credibility with ocean conservation. Deep blues establish trust and expertise, while the aqua accent adds energy and innovation.</p>
+            
+            <div class="color-grid">
+                <div class="color-card">
+                    <div class="color-box" style="background: #0a2e4a;">Deep Ocean</div>
+                    <div class="color-name">Deep Ocean</div>
+                    <div class="color-hex">#0A2E4A</div>
+                    <div class="color-usage">Headers, Nav, Footers</div>
+                </div>
+                
+                <div class="color-card">
+                    <div class="color-box" style="background: #1e5a7d;">Marine Blue</div>
+                    <div class="color-name">Marine Blue</div>
+                    <div class="color-hex">#1E5A7D</div>
+                    <div class="color-usage">Subheadings, Accents</div>
+                </div>
+                
+                <div class="color-card">
+                    <div class="color-box" style="background: #00b4d8;">Innovation Aqua</div>
+                    <div class="color-name">Innovation Aqua</div>
+                    <div class="color-hex">#00B4D8</div>
+                    <div class="color-usage">CTAs, Highlights, Links</div>
+                </div>
+                
+                <div class="color-card">
+                    <div class="color-box" style="background: #ffffff; color: #333; border: 2px solid #e0e0e0;">Pure White</div>
+                    <div class="color-name">Pure White</div>
+                    <div class="color-hex">#FFFFFF</div>
+                    <div class="color-usage">Backgrounds, Cards</div>
+                </div>
+                
+                <div class="color-card">
+                    <div class="color-box" style="background: #f8f9fa; color: #333;">Light Gray</div>
+                    <div class="color-name">Light Gray</div>
+                    <div class="color-hex">#F8F9FA</div>
+                    <div class="color-usage">Sections, Backgrounds</div>
+                </div>
+                
+                <div class="color-card">
+                    <div class="color-box" style="background: #2d6a4f;">Conservation Green</div>
+                    <div class="color-name">Conservation Green</div>
+                    <div class="color-hex">#2D6A4F</div>
+                    <div class="color-usage">Sustainability Elements</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Typography -->
+        <div class="section">
+            <h2 class="section-title">Typography</h2>
+            <p>Clean, modern sans-serif fonts that ensure readability while conveying technical professionalism.</p>
+            
+            <div class="typography-samples">
+                <div class="type-sample">
+                    <h2>Heading 1 - Main Headlines</h2>
+                    <div class="type-meta">Font: Inter Bold, 40-48px, #0A2E4A</div>
+                    <p style="margin-top: 15px;">Used for hero headlines and major page titles. Should command attention while maintaining sophistication.</p>
+                </div>
+                
+                <div class="type-sample">
+                    <h3>Heading 2 - Section Headers</h3>
+                    <div class="type-meta">Font: Inter Semibold, 28-32px, #1E5A7D</div>
+                    <p style="margin-top: 15px;">Section dividers that create clear content hierarchy throughout the page.</p>
+                </div>
+                
+                <div class="type-sample">
+                    <p>Body Copy - This is the primary text used throughout the website for content, descriptions, and general information. It should be highly readable with excellent contrast and comfortable line spacing for extended reading. The font size balances accessibility with efficient use of space.</p>
+                    <div class="type-meta">Font: Inter Regular, 16-18px, Line Height: 1.7, #333333</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Imagery Style -->
+        <div class="section">
+            <h2 class="section-title">Imagery & Photography Style</h2>
+            <p>High-quality, professional imagery that showcases technical capability and ocean conservation mission.</p>
+            
+            <div class="imagery-grid">
+                <div class="image-card">
+                    <div class="image-placeholder">🌊</div>
+                    <h4>Ocean Environments</h4>
+                    <p>Dramatic underwater shots, coastal ecosystems, marine life. High contrast, deep blues.</p>
+                </div>
+                
+                <div class="image-card">
+                    <div class="image-placeholder">⚙️</div>
+                    <h4>Equipment & Technology</h4>
+                    <p>Clean product shots, equipment in action, technical details. Professional lighting, white/neutral backgrounds.</p>
+                </div>
+                
+                <div class="image-card">
+                    <div class="image-placeholder">🔬</div>
+                    <h4>Scientific & Research</h4>
+                    <p>Team at work, field operations, data collection. Authentic, documentary style showing expertise.</p>
+                </div>
+                
+                <div class="image-card">
+                    <div class="image-placeholder">🌱</div>
+                    <h4>Conservation Impact</h4>
+                    <p>Mangrove restoration, ecosystem health, environmental outcomes. Natural lighting, hopeful tone.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- UI Elements -->
+        <div class="section">
+            <h2 class="section-title">UI Components</h2>
+            
+            <div class="ui-elements">
+                <div class="ui-card">
+                    <h4>Button Styles</h4>
+                    <button class="btn btn-primary">Primary Action</button>
+                    <button class="btn btn-secondary">Secondary</button>
+                    <button class="btn btn-outline">Learn More</button>
+                </div>
+                
+                <div class="ui-card">
+                    <h4>Card Components</h4>
+                    <div class="card-example">
+                        <h5>Service Card</h5>
+                        <p>Clean cards with subtle shadows, rounded corners, clear hierarchy.</p>
+                    </div>
+                    <div class="card-example">
+                        <h5>Product Card</h5>
+                        <p>Professional presentation with hover effects and clear CTAs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Design Principles -->
+        <div class="section">
+            <h2 class="section-title">Design Principles</h2>
+            
+            <div class="design-principles">
+                <div class="principle-card">
+                    <h4>🎯 Clear & Purpose-Driven</h4>
+                    <p>Every element serves a purpose. No clutter, no confusion. Users should immediately understand what Bellamare does and how to take action.</p>
+                </div>
+                
+                <div class="principle-card">
+                    <h4>🔒 Trust & Credibility</h4>
+                    <p>Professional design that instills confidence. Certifications, partnerships, and technical expertise prominently displayed.</p>
+                </div>
+                
+                <div class="principle-card">
+                    <h4>📱 Responsive & Accessible</h4>
+                    <p>Flawless experience across all devices. WCAG 2.1 AA compliant with proper contrast, keyboard navigation, and screen reader support.</p>
+                </div>
+                
+                <div class="principle-card">
+                    <h4>⚡ Performance-Focused</h4>
+                    <p>Fast loading times, optimized images, clean code. Technical users expect technical excellence.</p>
+                </div>
+                
+                <div class="principle-card">
+                    <h4>🌊 Ocean-Inspired</h4>
+                    <p>Design that reflects the marine environment without being cliché. Fluid animations, natural motion, depth through layering.</p>
+                </div>
+                
+                <div class="principle-card">
+                    <h4>🚀 Modern & Innovative</h4>
+                    <p>Contemporary design patterns that position Bellamare as a forward-thinking industry leader.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Inspiration -->
+        <div class="section">
+            <div class="inspiration">
+                <h3>Competitive Analysis Insights</h3>
+                <ul>
+                    <li><strong>DeepSea.com:</strong> Strong global presence messaging, clear service categorization, ISO certifications</li>
+                    <li><strong>Seabird.com:</strong> Beautiful ocean imagery, scientific credibility, educational resources</li>
+                    <li><strong>Sidus-solutions.com:</strong> Excellent technical specifications, case studies, video integration</li>
+                    <li><strong>Seasats.com:</strong> Minimalist modern design, effective use of white space, innovation focus</li>
+                    <li><strong>Bellamare's Unique Position:</strong> Balance technical capability with conservation mission - this is your differentiator</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
